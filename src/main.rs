@@ -1,6 +1,9 @@
 fn main() {
-    let mut s1 = String::from("hello"); // owner can change
-    let s2 = &mut s1; // only 1 mutable borrow is allowed at a time
-    s2.push_str(", world! from Socrates");
-    println!("{}", s1); //UNCOMMENT THIS LINE
+    let mut s = String::from("hello");
+    let r1 = &s; 
+    println!("{}", r1);
+
+    let r2 = &mut s; 
+    r2.push_str(", world");
+    println!("{}", r2);
 }
