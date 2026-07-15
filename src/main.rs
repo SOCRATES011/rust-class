@@ -1,15 +1,7 @@
 fn main() {
-    let s = String::from("Hello, world!");
-    let first_word = first_word(&s);
-    println!("first word: {}", first_word);
+    let s = String::from("rust is fast");
+    let slice = &s[5..7];
+    
+    println!("slice: {}", slice);
 }
 
-fn first_word(s: &String) -> &str {
-    let bytes = s.as_bytes();
-    for (i, &item) in bytes.iter().enumerate() {
-        if item == b' ' {
-            return &s[0..i];
-        }
-    }
-    &s[..]
-}
