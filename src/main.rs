@@ -1,9 +1,9 @@
 fn main() {
-    let s = String::from("Hello");
-    let len = calculate_length(&s);
-    println!("Length: {}", len);
+    let mut s = String::from("Hello");
+    change(&mut s);
+    println!("{}", s);
 }
 
-fn calculate_length(s: &String) -> usize {
-    s.len()
+fn change(s: &mut String) {
+    s.push_str(", world!");
 }
